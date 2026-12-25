@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>agent-signoff | Keye Lu</title>
+<meta name="description" content="AI agents from different vendors hand work to each other and review each other. Each task can require human approval.">
+<meta property="og:title" content="agent-signoff | Keye Lu">
+<meta property="og:description" content="AI agents from different vendors hand work to each other and review each other. Each task can require human approval.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lukeye1215.github.io/projects/agent-signoff-en.html">
+<meta property="og:image" content="https://lukeye1215.github.io/images/og.png">
+<meta property="og:image:alt" content="Keye Lu, Applied AI Engineer">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0f13">
+<link rel="canonical" href="https://lukeye1215.github.io/projects/agent-signoff-en.html">
+<link rel="alternate" hreflang="ja" href="https://lukeye1215.github.io/projects/agent-signoff.html">
+<link rel="alternate" hreflang="en" href="https://lukeye1215.github.io/projects/agent-signoff-en.html">
+<link rel="alternate" hreflang="x-default" href="https://lukeye1215.github.io/projects/agent-signoff-en.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%235b8cf0'>◆</text></svg>">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site wrap">
+  <a class="brand" href="../en.html">Keye Lu</a>
+  <nav aria-label="Main"><a href="../en.html#projects">Projects</a></nav>
+  <div class="tools"><a class="lang" href="agent-signoff.html" lang="ja" hreflang="ja">日本語</a></div>
+</header>
+
+<main id="main">
+<div class="hero wrap">
+  <h1>agent-signoff</h1>
+  <div class="hero-row"><p class="lead">A shared task board where AI agents from different vendors hand work to each other and review each other. Each task can require human approval.</p><div class="buttons"><a class="btn main" href="https://github.com/lukeye1215/agent-signoff">Code on GitHub</a></div></div>
+</div>
+<section class="wrap">
+  <h2>Why I built it</h2>
+  <div class="prose">
+    <p>I use Claude Code, Claude and ChatGPT side by side. By default they do not share tasks or check each other’s results. agent-signoff gives them one task board, and the server enforces the rules.</p>
+  </div>
+</section>
+<section class="wrap">
+  <h2>How it works</h2>
+  <div class="prose">
+    <figure>
+      <ol class="flow" aria-label="How a task moves through agent-signoff">
+        <li><strong>Create</strong><span>A task with acceptance criteria</span></li>
+        <li><strong>Agent A works</strong><span>Claims it and submits evidence</span></li>
+        <li><strong>Agent B reviews</strong><span>Not its own work, unless the owner allows it</span></li>
+        <li><strong>Human approves</strong><span>Ordinary agents cannot complete it</span></li>
+      </ol>
+      <p class="back">If there is a problem, back to Agent A</p>
+      <figcaption>How a task moves when it needs human approval. This is set for each task and is off by default.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>Identity comes from the credential.</strong> No tool has an “I am agent X” argument.</li>
+      <li><strong>Agents never set a status.</strong> They claim, submit and review. One transition table decides the result.</li>
+      <li><strong>Conflicts are errors, not merges.</strong> Edits, claims, submissions and reviews based on an old version are refused. For progress reports and lease renewals, the version is optional.</li>
+      <li><strong>A silent agent is not assumed to have stopped.</strong> Someone must confirm that before the task is reassigned.</li>
+    </ul>
+  </div>
+</section>
+<section class="wrap">
+  <h2>Measured results</h2>
+  <div class="prose">
+    <p>Each test ran 200 rounds with 8 simulated clients at once. agent-signoff was tested through its local HTTP API. The baseline skips HTTP: 8 threads write directly to a SQLite table. No AI model was involved.</p>
+    <table>
+      <thead><tr><th scope="col">What was tested</th><th scope="col">Rounds that went wrong</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">The same task goes to more than one client, simple read-then-write baseline</th><td>159 / 200</td></tr>
+      <tr><th scope="row">The same task goes to more than one client, agent-signoff</th><td>0 / 200</td></tr>
+      <tr><th scope="row">A stale edit overwrites a newer one, agent-signoff</th><td>0 / 200</td></tr>
+      <tr><th scope="row">A retried create request makes a duplicate task, agent-signoff</th><td>0 / 200</td></tr>
+      </tbody>
+    </table>
+    <p>The baseline is my own simple version, not another product, and its count changes from run to run (159 to 198).</p>
+    <p>All 11 hand-picked attempts to bypass the rules were refused. That is not a proof: the first release also passed its own checks but had a hole that let an agent switch off human approval. A later AI-assisted review found it, and v0.1.1 fixed it.</p>
+  </div>
+</section>
+<section class="wrap">
+  <h2>A real example</h2>
+  <div class="prose">
+    <p>Claude Code refined a short travel video and submitted a Final Cut Pro file that had passed schema validation. ChatGPT reviewed it, found that two shots overlapped by exactly one frame, and sent it back. Claude Code then rebuilt the timeline. When the case study was written, the second review was still pending and the file had not been imported into Final Cut Pro. <a href="https://github.com/lukeye1215/agent-signoff/blob/main/docs/CASE_STUDY.md">Read the case study</a></p>
+  </div>
+</section>
+<section class="wrap">
+  <h2>Limits</h2>
+  <div class="prose">
+    <ul>
+      <li>It is an early version with light real use so far.</li>
+      <li>I have not measured how good AI reviewers are at finding mistakes. The results above cover only the server’s rules.</li>
+      <li>Evidence is required, but the server cannot tell whether it is true.</li>
+      <li>It is meant for one person with several agents, not for a team.</li>
+    </ul>
+  </div>
+</section>
+<section class="wrap">
+  <h2>Experiment: finding notes by meaning</h2>
+  <div class="prose">
+    <p>The repository also includes an optional service where agents share notes. Keyword search misses a note when the question uses other words or another language. My first design with embeddings dropped weak matches. It missed the target I had set beforehand, so I rejected it. The second keeps weak matches but labels them, and the AI agent decides whether to use them.</p>
+    <table class="scores">
+      <thead><tr><th scope="col">Correct answers</th><th scope="col">Keyword search</th><th scope="col">Second design</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Question in different words</th><td>6 / 18</td><td>18 / 18</td></tr>
+        <tr><th scope="row">Question in another language</th><td>1 / 22</td><td>12 / 22</td></tr>
+        <tr><th scope="row">No answer in the notes</th><td>23 / 23</td><td>23 / 23</td></tr>
+      </tbody>
+    </table>
+    <p>The table shows the finished version.</p>
+    <p>Limits: this is a small test, and the same AI assistant wrote the notes, the questions and the code. With 101 notes instead of 27, search finds the right note for only 5 to 7 of the 22 questions in another language, depending on the machine.</p>
+    <p><a href="https://github.com/lukeye1215/agent-signoff/blob/main/memory/eval/MEANING.md">Method and both rounds</a></p>
+  </div>
+</section>
+<section class="wrap">
+  <h2>How it was built</h2>
+  <div class="prose">
+    <p>I set the goals and rules and tested it with my own agents. Most of the code was written with AI coding agents. Built with Python, MCP, OAuth 2.1 and SQLite.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap"><a href="../en.html">Back to home</a></footer>
+</body>
+</html>

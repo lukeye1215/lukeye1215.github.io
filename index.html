@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Keye Lu | Applied AI Engineer</title>
+<meta name="description" content="日本で働くApplied AI Engineer。RAG、評価、ファインチューニング。">
+<meta property="og:title" content="Keye Lu | Applied AI Engineer">
+<meta property="og:description" content="日本で働くApplied AI Engineer。RAG、評価、ファインチューニング。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lukeye1215.github.io/">
+<meta property="og:image" content="https://lukeye1215.github.io/images/og.png">
+<meta property="og:image:alt" content="Keye Lu, Applied AI Engineer">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0f13">
+<link rel="canonical" href="https://lukeye1215.github.io/">
+<link rel="alternate" hreflang="ja" href="https://lukeye1215.github.io/">
+<link rel="alternate" hreflang="en" href="https://lukeye1215.github.io/en.html">
+<link rel="alternate" hreflang="x-default" href="https://lukeye1215.github.io/en.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%235b8cf0'>◆</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site wrap">
+  <a class="brand" href="#top">Keye Lu</a>
+  <nav aria-label="メイン"><a href="#experience">職務経験</a><a href="#projects">個人開発</a><a href="#background">スキル・資格</a><a href="#contact">連絡先</a></nav>
+  <div class="tools"><a class="lang" href="en.html" lang="en" hreflang="en">English</a></div>
+</header>
+
+<main id="main">
+<div class="hero wrap">
+  <h1>Keye Lu</h1>
+  <p class="role">Applied AI Engineer</p>
+  <div class="hero-row">
+    <div>
+      <p class="lead">オープンウェイトLLMを特定分野に適応させるプロジェクトで、技術リードを務めています。<span class="nw">2025年12月</span>に顧客への提供を始めたRAGアシスタントの開発にも携わっています。</p>
+      <p class="where">日本｜東京工業大学 修士｜JLPT N1</p>
+      <p class="where"><a href="https://www.credly.com/users/keye-lu">AWS Certified Generative AI Developer&nbsp;– Professional</a></p>
+    </div>
+    <div class="buttons"><a class="btn main" href="#contact">連絡先</a><a class="btn" href="https://github.com/lukeye1215">GitHub</a></div>
+  </div>
+</div>
+
+<section class="wrap" id="experience">
+  <h2>職務経験</h2>
+  <p class="intro">産業用ロボットメーカー（日本）　<span class="nw">2023年4月 – 現在</span></p>
+  <div class="row">
+    <p class="side">チームメンバー<br>2026年9月 – 現在</p>
+    <div>
+      <h3>マルチエージェントシステム</h3>
+      <p>大型モデルが計画を立て、ファインチューニングしたモデルをサブエージェントとして呼び出す仕組みです。全体設計に参加し、サブエージェントのインターフェース、RAGとの連携、出力を検査するツールを担当しています。現在開発中で、未リリースです。</p>
+    </div>
+  </div>
+  <div class="row">
+    <p class="side">技術リード<br>2025年9月 – 現在</p>
+    <div>
+      <h3>LLMのファインチューニング</h3>
+      <p>手法とモデルの選定を主導し、データ設計、学習、評価まで担当しています。</p>
+      <p>RAGだけでは解決できない誤りが残ったため、ファインチューニングを採用しました。SFTで基礎性能を上げ、残る誤りをDPOで減らす方針です。</p>
+    </div>
+  </div>
+  <div class="row">
+    <p class="side">チームメンバー<br>2025年4月 – 現在</p>
+    <div>
+      <h3>RAGアシスタント</h3>
+      <p>構想設計書を作成し、バックエンド開発とクラウドへの展開に参加しました。<span class="nw">2025年12月</span>に顧客への提供を開始しました。</p>
+      <p>複数の自動評価を組み合わせたパイプラインを構築し、失敗の原因が検索と生成のどちらにあるかを切り分けました。レッドチーミング（攻撃的な入力による試験）も行いました。</p>
+    </div>
+  </div>
+  <div class="row">
+    <p class="side">技術リード<br>2023年9月 – 2025年3月</p>
+    <div>
+      <h3>外部ビジョンシステムの統合</h3>
+      <p>5名のチームで、要件定義からコードレビューまで技術面をリードしました。<span class="nw">2025年3月に製品化しました。</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="projects">
+  <h2>個人開発</h2>
+  <div class="row">
+    <p class="side">オープンソース<br>2026年12月 – 現在</p>
+    <div>
+      <h3>agent-signoff</h3>
+      <p>異なるベンダーのAIエージェントが作業を引き継ぎ、互いにレビューするタスク管理ツールです。タスクごとに、人の承認を必須にできます。Python、MCP、OAuth 2.1、SQLiteを使用しています。</p>
+      <p>目標とルールは私が決め、普段使っているエージェントで動作を確認しました。コードの大部分はAIコーディングエージェントで書いています。</p>
+      <p><a href="projects/agent-signoff.html">設計・計測結果・制約を見る</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="background">
+  <h2>スキル・資格</h2>
+  <div class="row">
+    <p class="side">スキル</p>
+    <div>
+      <dl class="skills">
+        <dt>言語</dt><dd>Python, TypeScript, C++, C#, SQL</dd>
+        <dt>RAG・エージェント</dt><dd>RAG (ハイブリッド検索, リランク), AIエージェント, MCP, LangChain, LangGraph, OpenSearch</dd>
+        <dt>評価・安全性</dt><dd>RAGAS, MLflow, LLM-as-a-Judge, レッドチーミング, ガードレール</dd>
+        <dt>LLM学習</dt><dd>CPT, SFT, DPO, GRPO, LoRA, PyTorch, Transformers, PEFT, vLLM</dd>
+        <dt>クラウド</dt><dd>AWS (Bedrock, SageMaker, CDK, Lambda, ECS Fargate, API Gateway, DynamoDB, S3, CloudFront), Alibaba Cloud, Docker</dd>
+        <dt>Web・開発</dt><dd>FastAPI, Node.js, Next.js, React, SQLite, Git, GitHub Actions</dd>
+        <dt>画像処理</dt><dd>OpenCV, 物体検出 (YOLOX), セグメンテーション, カメラキャリブレーション, カメラ位置推定, 3次元復元 (SfM, COLMAP)</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="row">
+    <p class="side">資格</p>
+    <div>
+      <p>AWS Certified Generative AI Developer – Professional<br>AWS Certified Machine Learning Engineer – Associate<br>AWS Certified Solutions Architect – Associate<br>AWS Certified AI Practitioner</p>
+      <p class="fine">AWS Microcredential：Application Networking, Securing Agent Identities, Databases for Agentic AI, Data Lakehouse</p>
+      <p><a href="https://www.credly.com/users/keye-lu">CredlyでAWS認定を確認</a></p>
+      <p>G検定（日本ディープラーニング協会）</p>
+    </div>
+  </div>
+  <div class="row">
+    <p class="side">学歴</p>
+    <div>
+      <p>東京工業大学（現・東京科学大学）大学院 修士（工学）、2023年修了<br>修士研究：工業用内視鏡のリアルタイムカメラ位置推定</p>
+    </div>
+  </div>
+  <div class="row">
+    <p class="side">言語</p>
+    <div>
+      <p>中国語（母語）、日本語（JLPT N1）、英語（ビジネスレベル）</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="contact">
+  <h2>連絡先</h2>
+  <p class="intro"><a href="mailto:keyelu1996@gmail.com">keyelu1996@gmail.com</a></p>
+  <p class="intro"><a href="https://github.com/lukeye1215">github.com/lukeye1215</a></p>
+  <p class="intro"><a href="https://www.credly.com/users/keye-lu">credly.com/users/keye-lu</a></p>
+</section>
+</main>
+
+<footer class="wrap"><span>Keye Lu</span><span>業務のコードは公開していません。</span></footer>
+</body>
+</html>

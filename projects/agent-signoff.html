@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>agent-signoff | Keye Lu</title>
+<meta name="description" content="異なるベンダーのAIエージェントが作業を引き継ぎ、互いにレビューするタスク管理ツール。タスクごとに人の承認を必須にできます。">
+<meta property="og:title" content="agent-signoff | Keye Lu">
+<meta property="og:description" content="異なるベンダーのAIエージェントが作業を引き継ぎ、互いにレビューするタスク管理ツール。タスクごとに人の承認を必須にできます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lukeye1215.github.io/projects/agent-signoff.html">
+<meta property="og:image" content="https://lukeye1215.github.io/images/og.png">
+<meta property="og:image:alt" content="Keye Lu, Applied AI Engineer">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0f13">
+<link rel="canonical" href="https://lukeye1215.github.io/projects/agent-signoff.html">
+<link rel="alternate" hreflang="ja" href="https://lukeye1215.github.io/projects/agent-signoff.html">
+<link rel="alternate" hreflang="en" href="https://lukeye1215.github.io/projects/agent-signoff-en.html">
+<link rel="alternate" hreflang="x-default" href="https://lukeye1215.github.io/projects/agent-signoff-en.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%235b8cf0'>◆</text></svg>">
+</head>
+<body class="page">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site wrap">
+  <a class="brand" href="../index.html">Keye Lu</a>
+  <nav aria-label="メイン"><a href="../index.html#projects">個人開発</a></nav>
+  <div class="tools"><a class="lang" href="agent-signoff-en.html" lang="en" hreflang="en">English</a></div>
+</header>
+
+<main id="main">
+<div class="hero wrap">
+  <h1>agent-signoff</h1>
+  <div class="hero-row"><p class="lead">異なるベンダーのAIエージェントが作業を引き継ぎ、互いにレビューするためのタスク管理ツールです。タスクごとに、人の承認を必須にできます。</p><div class="buttons"><a class="btn main" href="https://github.com/lukeye1215/agent-signoff">GitHubでコードを見る</a></div></div>
+</div>
+<section class="wrap">
+  <h2>作った理由</h2>
+  <div class="prose">
+    <p>私はClaude Code、Claude、ChatGPTを併用しています。そのままではタスクを共有できず、成果物を互いに確認する仕組みもありません。そこで共通のタスクボードを用意し、ルールをサーバー側で強制するようにしました。</p>
+  </div>
+</section>
+<section class="wrap">
+  <h2>仕組み</h2>
+  <div class="prose">
+    <figure>
+      <ol class="flow" aria-label="agent-signoffでのタスクの流れ">
+        <li><strong>作成</strong><span>完了条件を決める</span></li>
+        <li><strong>AIが作業</strong><span>タスクを引き受け、根拠を添えて提出</span></li>
+        <li><strong>別のAIがレビュー</strong><span>作業したAI自身は不可（所有者が許可した場合を除く）</span></li>
+        <li><strong>人が承認</strong><span>通常のエージェントは完了にできない</span></li>
+      </ol>
+      <p class="back">問題があれば「AIが作業」に差し戻し</p>
+      <figcaption>人の承認が必要なタスクの流れ。承認の要否はタスクごとに設定します（初期設定では不要）。</figcaption>
+    </figure>
+    <ul>
+      <li><strong>誰の操作かは認証情報だけで判断。</strong>エージェントが自分の名前を申告する引数はありません。</li>
+      <li><strong>エージェントは状態を直接変更できない。</strong>引き受け、提出、レビューなどの操作だけを行い、結果はサーバーが決めます。</li>
+      <li><strong>競合は自動で統合せず、エラーにする。</strong>古い版に基づく編集、引き受け、提出、レビューは拒否します。進捗報告と担当期限の延長では、版の指定は任意です。</li>
+      <li><strong>応答がなくても、停止したとはみなさない。</strong>停止を確認するまで、別のエージェントには割り当てません。</li>
+    </ul>
+  </div>
+</section>
+<section class="wrap">
+  <h2>計測結果</h2>
+  <div class="prose">
+    <p>各200回、8つの模擬クライアントを同時に動かして計測しました。agent-signoffはローカルのHTTP API経由です。比較用の実装はHTTPを通さず、8つのスレッドがSQLiteに直接書き込みます。AIモデルは使っていません。</p>
+    <table>
+      <thead><tr><th scope="col">試した内容</th><th scope="col">問題が起きた回数</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">同じタスクが複数に割り当てられる：単純な比較用の実装</th><td>159 / 200</td></tr>
+      <tr><th scope="row">同じタスクが複数に割り当てられる：agent-signoff</th><td>0 / 200</td></tr>
+      <tr><th scope="row">古い編集が新しい編集を上書き：agent-signoff</th><td>0 / 200</td></tr>
+      <tr><th scope="row">作成リクエストの再送でタスクが重複：agent-signoff</th><td>0 / 200</td></tr>
+      </tbody>
+    </table>
+    <p>比較用の実装は自分で書いた単純なもので、他社製品ではありません。回数は実行ごとに変わります（159〜198回）。</p>
+    <p>ルールを回避する操作を11種類試し、すべて拒否されました。ただし、安全性の証明ではありません。最初の版も自分のテストには合格していましたが、エージェントが人の承認を無効にできる穴がありました。その後、AIを使ったレビューで見つかり、v0.1.1で修正しました。</p>
+  </div>
+</section>
+<section class="wrap">
+  <h2>実際の例</h2>
+  <div class="prose">
+    <p>Claude Codeが短い旅行動画を編集し、形式の検証に合格したFinal Cut Proのファイルを提出しました。レビュー担当のChatGPTが、2つのカットがちょうど1フレーム重なっていることを見つけて差し戻し、Claude Codeがタイムラインを作り直しました。事例を書いた時点では、2回目のレビューは終わっておらず、Final Cut Proへの読み込みもまだ試していません。<a href="https://github.com/lukeye1215/agent-signoff/blob/main/docs/CASE_STUDY.md">事例を読む（英語）</a></p>
+  </div>
+</section>
+<section class="wrap">
+  <h2>制約</h2>
+  <div class="prose">
+    <ul>
+      <li>初期バージョンで、実際に使った実績はまだわずかです。</li>
+      <li>AIのレビューがどれだけ誤りを見つけられるかは、まだ計測していません。上の結果はサーバーのルールだけを試したものです。</li>
+      <li>根拠の提出は必須ですが、内容が正しいかどうかはサーバーでは判断できません。</li>
+      <li>一人で複数のエージェントを使うためのもので、チームでの利用は想定していません。</li>
+    </ul>
+  </div>
+</section>
+<section class="wrap">
+  <h2>実験：意味でメモを探す</h2>
+  <div class="prose">
+    <p>agent-signoffのリポジトリには、エージェントがメモを共有する機能もあります（任意）。単語による検索では、質問の言葉や言語がメモと違うと見つけられません。埋め込みを使った最初の案は、関連の弱い結果を除く方式でした。しかし、事前に決めた基準に届かず、不採用にしました。次の案では、弱い結果も「関連する可能性あり」と示して残し、使うかどうかをAIエージェントが判断します。</p>
+    <table class="scores">
+      <thead><tr><th scope="col">正答数</th><th scope="col">単語検索</th><th scope="col">2つ目の案</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">違う言葉での質問</th><td>6 / 18</td><td>18 / 18</td></tr>
+        <tr><th scope="row">別の言語での質問</th><td>1 / 22</td><td>12 / 22</td></tr>
+        <tr><th scope="row">答えがメモにない質問</th><td>23 / 23</td><td>23 / 23</td></tr>
+      </tbody>
+    </table>
+    <p>表は完成版での結果です。</p>
+    <p>制約：小規模な試験で、メモ、質問、コードはいずれも同じAIアシスタントが書いています。メモを27件から101件に増やすと、別の言語の質問で正しいメモを見つけられるのは22問中5〜7問に下がります（実行環境により異なります）。</p>
+    <p><a href="https://github.com/lukeye1215/agent-signoff/blob/main/memory/eval/MEANING.md">方法と2回の結果（英語）</a></p>
+  </div>
+</section>
+<section class="wrap">
+  <h2>開発方法</h2>
+  <div class="prose">
+    <p>目標とルールの決定、普段使っているエージェントでの検証は私が行いました。コードの大部分はAIコーディングエージェントで書きました。Python、MCP、OAuth 2.1、SQLiteを使用しています。</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap"><a href="../index.html">トップに戻る</a></footer>
+</body>
+</html>
